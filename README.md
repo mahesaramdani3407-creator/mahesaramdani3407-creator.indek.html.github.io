@@ -1,4 +1,3 @@
-index.html
 # Bersatu — Toko Online Modern & Profesional
 
 Website toko online kurasi gaya hidup modern dengan **1.441 produk busana & pelengkap pakaian** (total **1.446 produk** termasuk tas kulit nabati, perlengkapan rumah stoneware, dan paket bundling), desain responsif, ilustrasi pakaian studio berlapis, serta perhitungan harga, promo, ongkir, dan PPN yang akurat.
