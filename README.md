@@ -1,22 +1,14 @@
 # Bersatu — Toko Online Modern & Profesional
 
-Website toko online kurasi gaya hidup modern dengan **1.020+ koleksi pakaian lokal** (total **1.026 produk** termasuk tas kulit nabati, perlengkapan rumah stoneware, dan paket bundling), desain responsif, serta perhitungan harga, promo, ongkir, dan PPN yang akurat.
+Website toko online kurasi gaya hidup modern dengan **1.441 produk busana & pelengkap pakaian** (total **1.446 produk** termasuk tas kulit nabati, perlengkapan rumah stoneware, dan paket bundling), desain responsif, ilustrasi pakaian studio berlapis, serta perhitungan harga, promo, ongkir, dan PPN yang akurat.
 
 ## Fitur Utama
-- **Katalog skala besar 1.026 produk (1.021 produk pakaian)** dalam 8 subkategori (`Kemeja`, `Kaos & Polo`, `Jaket & Luaran`, `Celana`, `Dress & Rok`, `Batik & Etnik`, `Rajut & Sweater`, `Olahraga & Aktif`) lengkap dengan SKU unik, varian warna & ukuran, tabel spesifikasi material, serta paginasi cepat (`12 / 24 / 48` produk per halaman).
-- **Visual garmen adaptif**: setiap pakaian hasil katalog menampilkan siluet ilustrasi studio minimalis yang langsung berubah warna sesuai swatch yang dipilih, sementara produk unggulan menampilkan foto studio produk.
-- **Filter & pencarian cepat (*debounced*)**: filter kategori, subkategori, rentang harga, stok aman, pengurutan harga/rating/diskon/nama A–Z, dan pencarian instan berdasarkan nama, bahan, warna, maupun SKU.
-- **Keranjang belanja & Wishlist persisten** (`localStorage`) dengan indikator progres gratis ongkir reguler (min. Rp 500.000) dan toggle rincian **PPN 11%**.
-- **Kode promo aktif (simulasi)**:
-  - `BERSATU10` — Diskon 10% (maks. Rp 150.000)
-  - `HEMAT50` — Potongan Rp 50.000 (min. belanja Rp 350.000)
-  - `ONGKIRFREE` — Gratis ongkir Reguler
-- **Checkout & validasi lengkap**: pilihan kurir, metode pembayaran (QRIS, VA, Kartu, COD untuk total < Rp 1.000.000), validasi format email/WhatsApp Indonesia/kode pos 5 digit, serta struk konfirmasi siap cetak.
-
-## Struktur File
-- `index.html` — halaman utama toko online
-- `styles.css` — sistem desain responsif, visual kartu garmen, paginasi, dan gaya cetak struk
-- `app.js` — data kurasi, generator deterministik 1.020 produk pakaian, filter, paginasi, keranjang, promo, dan checkout
-- `*.jpg` — aset foto studio produk unggulan & tim kurasi
+- **Katalog lengkap 1.446 produk (13 subkategori busana)**:
+  - `Kemeja` (151), `Kaos & Polo` (150), `Jaket & Luaran` (140), `Celana` (140), `Dress & Rok` (120), `Batik & Etnik` (120), `Rajut & Sweater` (100), `Olahraga & Aktif` (100), `Hijab & Muslim` (100), `Sepatu & Sandal` (80), `Pakaian Dalam & Tidur` (80), `Aksesori & Pelengkap` (80), `Pakaian Anak` (80).
+- **Ilustrasi garmen SVG berlapis & realistis**: dilengkapi gradasi lipatan kain, bayangan studio, kerah, kancing, resleting, motif batik/garis/kotak/rajut yang terpotong rapi (*clipPath*) di dalam bentuk pakaian, serta **swatch warna interaktif langsung di kartu produk**.
+- **Filter, pencarian & paginasi cepat**: filter kategori, subkategori, rentang harga, stok aman, pengurutan harga/rating/diskon/nama A–Z, pencarian *debounced* (nama, bahan, warna, SKU), dan paginasi `12 / 24 / 48` item per halaman.
+- **Keranjang belanja & Wishlist persisten** (`localStorage`) dengan progres gratis ongkir reguler (min. Rp 500.000) dan toggle rincian **PPN 11%**.
+- **Kode promo aktif (simulasi)**: `BERSATU10` (10% maks. Rp 150.000), `HEMAT50` (Rp 50.000 min. Rp 350.000), `ONGKIRFREE` (gratis ongkir Reguler).
+- **Checkout & struk digital siap cetak** dengan validasi lengkap.
 
 > *Catatan: Seluruh transaksi, stok, kode promo, dan testimoni merupakan simulasi demonstrasi.*
