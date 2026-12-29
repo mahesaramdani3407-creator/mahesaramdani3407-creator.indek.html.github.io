@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Bersatu Store — Logika Katalog, Keranjang, Kode Promo & Checkout Akurat
-   Single Source of Truth: PRODUCTS, PROMOS, SHIPPING_OPTIONS, PAYMENT_METHODS
+   Bersatu Store — Katalog 1.026 Produk (1.021 Pakaian), Filter, Paginasi,
+   Keranjang, Kode Promo & Checkout Akurat
    ========================================================================== */
 
 (() => {
@@ -16,12 +16,14 @@
     showTax: 'bersatu_store_show_tax_v1',
   };
 
-  const PRODUCTS = [
+  /* ---------- Produk Kurasi Foto Studio (Unggulan) ---------- */
+  const FEATURED_PRODUCTS = [
     {
       id: 'kemeja-linen-sage',
       sku: 'BRS-PK-001',
       name: 'Kemeja Linen Sage',
       category: 'Pakaian',
+      subCategory: 'Kemeja',
       price: 389000,
       comparePrice: 459000,
       rating: 4.9,
@@ -29,6 +31,7 @@
       stock: 18,
       badge: 'Terlaris',
       image: 'olive_sage_linen_shirt_studio_1798429651058.jpg',
+      materialShort: 'Linen 165 gsm',
       colors: [
         { name: 'Sage Zaitun', hex: '#7f8970' },
         { name: 'Putih Tulang', hex: '#ebe6dc' },
@@ -49,6 +52,7 @@
       sku: 'BRS-TS-002',
       name: 'Tote Bag Kulit Nabati',
       category: 'Tas & Harian',
+      subCategory: null,
       price: 749000,
       comparePrice: null,
       rating: 4.9,
@@ -56,6 +60,7 @@
       stock: 7,
       badge: 'Baru',
       image: 'cognac_leather_tote_bag_1798429643519.jpg',
+      materialShort: 'Kulit Nabati',
       colors: [
         { name: 'Cognac', hex: '#9b5a34' },
         { name: 'Espresso', hex: '#3c2a21' },
@@ -75,6 +80,7 @@
       sku: 'BRS-RM-003',
       name: 'Set Mug Keramik Stoneware',
       category: 'Rumah & Meja',
+      subCategory: null,
       price: 185000,
       comparePrice: 220000,
       rating: 4.8,
@@ -82,6 +88,7 @@
       stock: 26,
       badge: 'Terlaris',
       image: 'minimalist_ceramic_mugs_ecommerce_1798429643808.jpg',
+      materialShort: 'Stoneware 320 ml',
       colors: [
         { name: 'Gading & Hijau Hutan', hex: '#344c40' },
         { name: 'Gading Ganda', hex: '#e9e4d8' },
@@ -101,6 +108,7 @@
       sku: 'BRS-RM-004',
       name: 'Lampu Meja Keramik Kubah',
       category: 'Rumah & Meja',
+      subCategory: null,
       price: 529000,
       comparePrice: null,
       rating: 4.9,
@@ -108,9 +116,8 @@
       stock: 4,
       badge: 'Stok Terbatas',
       image: 'minimalist_ceramic_table_lamp_1798429647092.jpg',
-      colors: [
-        { name: 'Oatmeal Alami', hex: '#ded7c8' },
-      ],
+      materialShort: 'Keramik & Linen',
+      colors: [{ name: 'Oatmeal Alami', hex: '#ded7c8' }],
       sizes: ['Ø 28 × T 38 cm'],
       description:
         'Lampu aksen pahatan dengan kaki keramik bertekstur pasir dan kap kubah kain linen tenun yang meredam cahaya menjadi hangat. Cocok untuk meja kerja maupun nakas kamar tidur.',
@@ -126,6 +133,7 @@
       sku: 'BRS-TS-005',
       name: 'Botol Termos Baja 550 ml',
       category: 'Tas & Harian',
+      subCategory: null,
       price: 239000,
       comparePrice: null,
       rating: 4.8,
@@ -133,6 +141,7 @@
       stock: 32,
       badge: null,
       image: 'matte_green_tumbler_studio_1798429651618.jpg',
+      materialShort: 'Stainless 304',
       colors: [
         { name: 'Hijau Hutan', hex: '#234237' },
         { name: 'Abu Batu', hex: '#767a77' },
@@ -152,7 +161,7 @@
       sku: 'BRS-BD-006',
       name: 'Paket Kurasi "Meja & Harian"',
       category: 'Paket Bundling',
-      // Harga satuan: 185.000 + 239.000 + 529.000 = 953.000
+      subCategory: null,
       price: 779000,
       comparePrice: 953000,
       rating: 5.0,
@@ -166,9 +175,8 @@
         'matte_green_tumbler_studio_1798429651618.jpg',
       ],
       image: 'minimalist_ceramic_table_lamp_1798429647092.jpg',
-      colors: [
-        { name: 'Set Forest & Oatmeal', hex: '#2e473c' },
-      ],
+      materialShort: '3 Produk Hemat 18%',
+      colors: [{ name: 'Set Forest & Oatmeal', hex: '#2e473c' }],
       sizes: ['1 Lampu + 2 Mug + 1 Termos'],
       description:
         'Paket lengkap penyempurna meja kerja dan rutinitas pagi Anda: berisi 1 Lampu Meja Keramik Kubah, 1 Set Mug Keramik Stoneware (2 pcs), dan 1 Botol Termos Baja 550 ml dengan kemasan kado premium.',
@@ -180,6 +188,382 @@
       },
     },
   ];
+
+  /* ---------- Generator Deterministik 1.020 Produk Pakaian ---------- */
+  const COLOR_PALETTE = [
+    { name: 'Hijau Hutan', hex: '#26443a' },
+    { name: 'Sage Zaitun', hex: '#7f8970' },
+    { name: 'Putih Tulang', hex: '#e8e2d6' },
+    { name: 'Arang', hex: '#373938' },
+    { name: 'Navy Tua', hex: '#1f3044' },
+    { name: 'Coklat Tanah', hex: '#7d563c' },
+    { name: 'Terakota', hex: '#a65e3e' },
+    { name: 'Krem Pasir', hex: '#d4c5ad' },
+    { name: 'Abu Batu', hex: '#787b78' },
+    { name: 'Biru Langit', hex: '#6c8ea4' },
+    { name: 'Olive Gelap', hex: '#4c5439' },
+    { name: 'Mocca Hangat', hex: '#8b6f5b' },
+    { name: 'Burgundy', hex: '#662f37' },
+    { name: 'Khaki Muda', hex: '#baa888' },
+    { name: 'Hitam Pekat', hex: '#222221' },
+  ];
+
+  const SERIES = [
+    'Nusantara',
+    'Tropis',
+    'Atelier',
+    'Kasual',
+    'Kota',
+    'Esensial',
+    'Klasik',
+    'Komuter',
+    'Studio',
+    'Pesisir',
+    'Harian',
+    'Minimal',
+  ];
+
+  const ORIGINS = [
+    'Bandung, Indonesia',
+    'Yogyakarta, Indonesia',
+    'Solo, Indonesia',
+    'Jakarta, Indonesia',
+    'Pekalongan, Indonesia',
+    'Garut, Indonesia',
+    'Bali, Indonesia',
+  ];
+
+  const CLOTHING_GROUPS = [
+    {
+      subCategory: 'Kemeja',
+      code: 'KM',
+      icon: 'shirt',
+      count: 150,
+      patterns: ['plain', 'stripes', 'check'],
+      models: [
+        'Kemeja Linen Relaxed',
+        'Kemeja Oxford Formal',
+        'Kemeja Poplin Mandarin',
+        'Kemeja Flanel Lembut',
+        'Kemeja Chambray Pendek',
+        'Kemeja Twill Oversize',
+        'Kemeja Katun Resort',
+        'Kemeja Kerja Regular',
+        'Kemeja Koko Lengan Panjang',
+        'Kemeja Seersucker Ringan',
+      ],
+      materials: [
+        { short: 'Linen 165 gsm', full: '100% Linen 165 gsm', care: 'Cuci air dingin, setrika uap' },
+        { short: 'Katun Oxford', full: 'Katun Oxford 180 gsm', care: 'Cuci mesin lembut, hindari pemutih' },
+        { short: 'Poplin Organik', full: 'Katun Poplin Organik 140 gsm', care: 'Cuci air dingin, jemur teduh' },
+        { short: 'Flanel Twill', full: 'Katun Flanel 210 gsm', care: 'Cuci terbalik suhu normal' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      priceMin: 219000,
+      priceMax: 449000,
+      fit: 'Regular / Relaxed Fit',
+    },
+    {
+      subCategory: 'Kaos & Polo',
+      code: 'KP',
+      icon: 'tee',
+      count: 150,
+      patterns: ['plain', 'stripes'],
+      models: [
+        'Kaos Katun Combed 24s',
+        'Kaos Heavyweight Boxy',
+        'Polo Pique Rajut',
+        'Kaos Henley Lengan Pendek',
+        'Kaos Raglan Dua Warna',
+        'Kaos Lengan Panjang Rib',
+        'Polo Kerah Mandarin',
+        'Kaos Saku Dada Minimalis',
+        'Kaos Supima Halus',
+        'Kaos Oversize Drop Shoulder',
+      ],
+      materials: [
+        { short: 'Combed 24s', full: '100% Katun Combed 24s (190 gsm)', care: 'Cuci terbalik air dingin' },
+        { short: 'Heavyweight 260 gsm', full: 'Katun Carded 260 gsm', care: 'Jangan gunakan pengering panas' },
+        { short: 'Pique Katun', full: 'Katun Pique Knit 220 gsm', care: 'Cuci lembut, setrika suhu sedang' },
+        { short: 'Bambu Katun', full: 'Campuran Katun & Serat Bambu', care: 'Cuci tangan/mesin lembut' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      priceMin: 99000,
+      priceMax: 239000,
+      fit: 'Unisex Regular / Boxy',
+    },
+    {
+      subCategory: 'Jaket & Luaran',
+      code: 'JK',
+      icon: 'jacket',
+      count: 140,
+      patterns: ['plain', 'check'],
+      models: [
+        'Jaket Kanvas Chore',
+        'Overshirt Katun Twill',
+        'Jaket Bomber Ringan',
+        'Blazer Linen Santai',
+        'Jaket Harrington Klasik',
+        'Jaket Coach Minimalis',
+        'Hoodie Fleece 320 gsm',
+        'Jaket Utility 4 Saku',
+        'Parka Tahan Gerimis',
+        'Kimono Outer Twill',
+      ],
+      materials: [
+        { short: 'Kanvas 10 oz', full: 'Katun Kanvas Heavy 10 oz', care: 'Cuci terpisah, jemur gantung' },
+        { short: 'Twill Tahan Angin', full: 'Katun Twill Brushed 270 gsm', care: 'Cuci lembut suhu rendah' },
+        { short: 'Fleece Katun', full: 'Cotton Fleece 320 gsm', care: 'Cuci terbalik, keringkan datar' },
+        { short: 'Linen Blend', full: 'Linen 55% & Katun 45%', care: 'Dry clean atau cuci lembut' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      priceMin: 289000,
+      priceMax: 689000,
+      fit: 'Relaxed Layering Fit',
+    },
+    {
+      subCategory: 'Celana',
+      code: 'CL',
+      icon: 'pants',
+      count: 140,
+      patterns: ['plain', 'stripes'],
+      models: [
+        'Celana Chino Slim',
+        'Celana Linen Panjang',
+        'Celana Pendek Twill',
+        'Celana Kargo Tapered',
+        'Celana Bahan Pleated',
+        'Celana Denim Raw',
+        'Celana Ankle Pants',
+        'Celana Wide Leg Katun',
+        'Celana Kerja Stretch',
+        'Celana Pantai Drawstring',
+      ],
+      materials: [
+        { short: 'Chino Twill', full: 'Katun Twill Stretch 98/2', care: 'Cuci terbalik, hindari pemutih' },
+        { short: 'Linen Tropis', full: 'Linen Katun Bernapas 180 gsm', care: 'Cuci air dingin, setrika uap' },
+        { short: 'Denim 13 oz', full: 'Selvedge Denim 13 oz', care: 'Cuci jarang dengan air dingin' },
+        { short: 'Wool Blend', full: 'Poly-Viscose Ringan Anti Kusut', care: 'Cuci lembut, setrika rendah' },
+      ],
+      sizes: ['28', '30', '32', '34', '36'],
+      priceMin: 199000,
+      priceMax: 429000,
+      fit: 'Slim / Tapered / Wide',
+    },
+    {
+      subCategory: 'Dress & Rok',
+      code: 'DR',
+      icon: 'dress',
+      count: 120,
+      patterns: ['plain', 'stripes', 'batik'],
+      models: [
+        'Dress Midi Linen',
+        'Dress Kemeja Katun',
+        'Rok Plisket Minimalis',
+        'Rok A-Line Twill',
+        'Tunik Poplin Modern',
+        'Dress Maxi Tiered',
+        'Rok Wrap Satin Matte',
+        'Dress Lengan Balon',
+        'Rok Midi Kancing Depan',
+        'Blouse Peplum Alami',
+      ],
+      materials: [
+        { short: 'Linen Alami', full: 'Linen Washed 155 gsm', care: 'Cuci lembut, jemur teduh' },
+        { short: 'Katun Poplin', full: 'Katun Poplin Halus 145 gsm', care: 'Setrika uap suhu sedang' },
+        { short: 'Rayon Premium', full: 'Rayon Viscose Jatuh Rapi', care: 'Cuci tangan dengan air dingin' },
+        { short: 'Twill Ringan', full: 'Katun Twill Soft 195 gsm', care: 'Cuci mesin mode halus' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      priceMin: 219000,
+      priceMax: 489000,
+      fit: 'A-Line / Relaxed Silhouette',
+    },
+    {
+      subCategory: 'Batik & Etnik',
+      code: 'BT',
+      icon: 'batik',
+      count: 120,
+      patterns: ['batik'],
+      models: [
+        'Kemeja Batik Parang Halus',
+        'Kemeja Batik Kawung Modern',
+        'Blouse Tenun Ikat',
+        'Outer Lurik Jogja',
+        'Kemeja Batik Mega Mendung',
+        'Tunik Batik Sogan',
+        'Kemeja Koko Tenun',
+        'Rok Lilit Batik Cap',
+        'Outer Endek Bali',
+        'Kemeja Batik Sekar Jagad',
+      ],
+      materials: [
+        { short: 'Katun Primisima', full: 'Katun Primisima Batik Cap', care: 'Cuci tangan dengan lerak/sabun lembut' },
+        { short: 'Tenun ATBM', full: 'Tenun Ikat Alat Tenun Bukan Mesin', care: 'Jemur di tempat teduh' },
+        { short: 'Lurik Katun', full: 'Lurik Tradisional Benang Katun', care: 'Hindari pemutih dan peras kuat' },
+        { short: 'Dobby Batik', full: 'Katun Dobby Motif Timbul', care: 'Setrika bagian dalam suhu sedang' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      priceMin: 229000,
+      priceMax: 549000,
+      fit: 'Modern Tailored Fit',
+    },
+    {
+      subCategory: 'Rajut & Sweater',
+      code: 'RJ',
+      icon: 'knit',
+      count: 100,
+      patterns: ['knit', 'stripes'],
+      models: [
+        'Sweater Crewneck Rajut',
+        'Cardigan Kancing Kayu',
+        'Vest Rajut Kabel',
+        'Turtleneck Halus',
+        'Knit Pullover Santai',
+        'Cardigan V-Neck Tipis',
+        'Sweater Waffle Knit',
+        'Pullover Kerah Polo Rajut',
+        'Shrug Rajut Minimalis',
+        'Sweater Raglan Ribbed',
+      ],
+      materials: [
+        { short: 'Rajut Katun 12G', full: '100% Cotton Yarn 12 Gauge', care: 'Cuci datar, jangan digantung basah' },
+        { short: 'Merino Blend', full: 'Campuran Wol Merino & Katun', care: 'Cuci tangan air dingin' },
+        { short: 'Acrylic Soft', full: 'Fine Knit Anti Gatal', care: 'Gunakan kantong cuci lembut' },
+        { short: 'Waffle Knit', full: 'Katun Waffle 280 gsm', care: 'Keringkan di permukaan datar' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL'],
+      priceMin: 249000,
+      priceMax: 469000,
+      fit: 'Regular / Relaxed Knit',
+    },
+    {
+      subCategory: 'Olahraga & Aktif',
+      code: 'OL',
+      icon: 'sport',
+      count: 100,
+      patterns: ['plain', 'stripes'],
+      models: [
+        'Kaos Dry-Fit Ringan',
+        'Celana Jogger Stretch',
+        'Jaket Windbreaker Lipat',
+        'Short Running 2-in-1',
+        'Longsleeve UV Protection',
+        'Tank Top Bernapas',
+        'Celana Training Tapered',
+        'Hoodie Olahraga Tipis',
+        'Kaos Kompresi Aktif',
+        'Jaket Tracksuit Minimalis',
+      ],
+      materials: [
+        { short: 'Dry-Fit Daur Ulang', full: 'Poliester Daur Ulang Quick-Dry', care: 'Cuci air dingin tanpa pelembut' },
+        { short: 'Nylon Spandex', full: '4-Way Stretch Nylon Spandex', care: 'Jemur teduh, jangan disetrika' },
+        { short: 'Micro Ripstop', full: 'Ripstop Ultra-Ringan Tahan Angin', care: 'Cuci lembut suhu rendah' },
+        { short: 'UPF 50+ Jersey', full: 'Active Jersey Anti-UV UPF 50+', care: 'Cuci mesin air dingin' },
+      ],
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+      priceMin: 129000,
+      priceMax: 319000,
+      fit: 'Athletic Ergonomic Fit',
+    },
+  ];
+
+  // PRNG deterministik agar ID, harga, rating, dan stok stabil setiap kali dimuat
+  function createSeededRandom(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function generateClothingCatalog() {
+    const rand = createSeededRandom(20261228);
+    const items = [];
+    let globalIdx = 1;
+
+    for (const group of CLOTHING_GROUPS) {
+      const priceSpan = group.priceMax - group.priceMin;
+      for (let i = 1; i <= group.count; i++) {
+        const model = group.models[(i - 1) % group.models.length];
+        const series = SERIES[Math.floor((i - 1) / group.models.length + globalIdx) % SERIES.length];
+        const primaryIdx = Math.floor(rand() * COLOR_PALETTE.length);
+        const colorCount = 2 + Math.floor(rand() * 3); // 2–4 pilihan warna
+        const colors = [];
+        for (let c = 0; c < colorCount; c++) {
+          colors.push(COLOR_PALETTE[(primaryIdx + c * 3) % COLOR_PALETTE.length]);
+        }
+
+        const mat = group.materials[Math.floor(rand() * group.materials.length)];
+        const pattern = group.patterns[Math.floor(rand() * group.patterns.length)];
+        const origin = ORIGINS[Math.floor(rand() * ORIGINS.length)];
+
+        // Harga rapi kelipatan Rp 1.000
+        const rawPrice = group.priceMin + rand() * priceSpan;
+        const price = Math.round(rawPrice / 5000) * 5000 - 1000;
+        const safePrice = Math.max(group.priceMin, price);
+
+        // Sekitar 38% produk memiliki diskon realistis 10%–28%
+        let comparePrice = null;
+        if (rand() < 0.38) {
+          const markup = 1.12 + rand() * 0.28;
+          comparePrice = Math.ceil((safePrice * markup) / 5000) * 5000;
+        }
+
+        const stock = Math.floor(3 + rand() * 44); // 3–46 unit
+        const ratingRaw = 4.5 + rand() * 0.5;
+        const rating = Math.min(5.0, Math.round(ratingRaw * 10) / 10);
+        const reviews = 12 + Math.floor(rand() * 240);
+
+        let badge = null;
+        if (stock <= 5) badge = 'Stok Terbatas';
+        else if (reviews >= 200) badge = 'Terlaris';
+        else if (i > group.count - 12) badge = 'Baru';
+
+        const sku = `BRS-${group.code}-${String(i).padStart(4, '0')}`;
+        const id = `${group.code.toLowerCase()}-${String(i).padStart(4, '0')}`;
+        const primaryColor = colors[0];
+
+        items.push({
+          id,
+          sku,
+          name: `${model} · ${series} — ${primaryColor.name}`,
+          category: 'Pakaian',
+          subCategory: group.subCategory,
+          price: safePrice,
+          comparePrice,
+          rating,
+          reviews,
+          stock,
+          badge,
+          isGenerated: true,
+          garmentIcon: group.icon,
+          pattern,
+          materialShort: mat.short,
+          image: null,
+          colors,
+          sizes: group.sizes,
+          description: `${model} dari seri ${series} dengan material ${mat.full}. Dirancang untuk kenyamanan iklim tropis Indonesia, potongan rapi untuk aktivitas harian, serta tersedia dalam ${colors.length} pilihan warna.`,
+          specs: {
+            Subkategori: group.subCategory,
+            Material: mat.full,
+            Potongan: group.fit,
+            Perawatan: mat.care,
+            Asal: origin,
+          },
+        });
+
+        globalIdx++;
+      }
+    }
+
+    return items;
+  }
+
+  const GENERATED_CLOTHING = generateClothingCatalog();
+  const PRODUCTS = [...FEATURED_PRODUCTS, ...GENERATED_CLOTHING];
+  const PRODUCT_MAP = new Map(PRODUCTS.map((p) => [p.id, p]));
+  const TOTAL_CLOTHING_COUNT = PRODUCTS.filter((p) => p.category === 'Pakaian').length;
 
   const PROMOS = {
     BERSATU10: {
@@ -237,12 +621,105 @@
     { id: 'cod', name: 'Bayar di Tempat (COD)', desc: 'Berlaku untuk total belanja di bawah Rp 1.000.000' },
   ];
 
+  /* ---------- Visual SVG Garmen Minimalis ---------- */
+  function garmentStroke(hex) {
+    const clean = hex.replace('#', '');
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    return lum > 175 ? 'rgba(20,20,19,0.28)' : 'rgba(255,255,255,0.28)';
+  }
+
+  function renderGarmentSVG(icon, fillHex) {
+    const stroke = garmentStroke(fillHex);
+    const detail = stroke;
+    switch (icon) {
+      case 'shirt':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M40 18 L60 28 L80 18 L106 34 L94 60 L82 54 L82 104 L38 104 L38 54 L26 60 L14 34 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M44 19 L52 34 L60 28 L68 34 L76 19" stroke="${detail}" stroke-width="2" fill="none"/>
+          <line x1="60" y1="30" x2="60" y2="104" stroke="${detail}" stroke-width="1.6"/>
+          <circle cx="60" cy="44" r="1.8" fill="${detail}"/><circle cx="60" cy="59" r="1.8" fill="${detail}"/><circle cx="60" cy="74" r="1.8" fill="${detail}"/><circle cx="60" cy="89" r="1.8" fill="${detail}"/>
+        </svg>`;
+      case 'tee':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M42 20 Q60 32 78 20 L106 36 L94 58 L80 51 L80 102 L40 102 L40 51 L26 58 L14 36 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M45 21 Q60 30 75 21" stroke="${detail}" stroke-width="2" fill="none"/>
+          <rect x="65" y="46" width="10" height="10" rx="1.5" stroke="${detail}" stroke-width="1.4" opacity="0.7"/>
+        </svg>`;
+      case 'jacket':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M40 18 L60 26 L80 18 L108 38 L98 92 L84 90 L82 52 L82 104 L38 104 L38 52 L36 90 L22 92 L12 38 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="60" y1="26" x2="60" y2="104" stroke="${detail}" stroke-width="2.2"/>
+          <rect x="44" y="64" width="11" height="14" rx="1.5" stroke="${detail}" stroke-width="1.5"/>
+          <rect x="65" y="64" width="11" height="14" rx="1.5" stroke="${detail}" stroke-width="1.5"/>
+          <path d="M44 19 L55 34 L60 26 L65 34 L76 19" stroke="${detail}" stroke-width="1.8" fill="none"/>
+        </svg>`;
+      case 'pants':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M36 16 L84 16 L88 106 L65 106 L60 52 L55 106 L32 106 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="36" y1="26" x2="84" y2="26" stroke="${detail}" stroke-width="1.8"/>
+          <line x1="60" y1="26" x2="60" y2="46" stroke="${detail}" stroke-width="1.6"/>
+          <path d="M36 36 Q46 39 46 26" stroke="${detail}" stroke-width="1.4" fill="none"/>
+          <path d="M84 36 Q74 39 74 26" stroke="${detail}" stroke-width="1.4" fill="none"/>
+        </svg>`;
+      case 'dress':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M44 16 L54 16 Q60 26 66 16 L76 16 L82 40 L74 52 L96 106 L24 106 L46 52 L38 40 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="46" y1="52" x2="74" y2="52" stroke="${detail}" stroke-width="2"/>
+          <line x1="60" y1="52" x2="54" y2="105" stroke="${detail}" stroke-width="1.2" opacity="0.6"/>
+          <line x1="60" y1="52" x2="66" y2="105" stroke="${detail}" stroke-width="1.2" opacity="0.6"/>
+        </svg>`;
+      case 'batik':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M40 18 L60 28 L80 18 L106 34 L94 62 L82 55 L82 104 L38 104 L38 55 L26 62 L14 34 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M60 40 L69 50 L60 60 L51 50 Z" stroke="${detail}" stroke-width="1.6" fill="none"/>
+          <path d="M47 68 L56 78 L47 88 L38 78 Z" stroke="${detail}" stroke-width="1.5" fill="none"/>
+          <path d="M73 68 L82 78 L73 88 L64 78 Z" stroke="${detail}" stroke-width="1.5" fill="none"/>
+          <circle cx="60" cy="50" r="2.2" fill="${detail}"/>
+          <circle cx="60" cy="90" r="2.2" fill="${detail}"/>
+          <line x1="60" y1="28" x2="60" y2="104" stroke="${detail}" stroke-width="1.5"/>
+        </svg>`;
+      case 'knit':
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M42 20 Q60 30 78 20 L106 38 L98 90 L84 88 L82 52 L82 102 L38 102 L38 52 L36 88 L22 90 L14 38 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M44 21 Q60 34 76 21" stroke="${detail}" stroke-width="3" fill="none"/>
+          <line x1="40" y1="95" x2="80" y2="95" stroke="${detail}" stroke-width="3"/>
+          <line x1="44" y1="48" x2="76" y2="48" stroke="${detail}" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <line x1="44" y1="62" x2="76" y2="62" stroke="${detail}" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <line x1="44" y1="76" x2="76" y2="76" stroke="${detail}" stroke-width="1.4" stroke-dasharray="3 4"/>
+        </svg>`;
+      case 'sport':
+      default:
+        return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M42 18 Q60 28 78 18 L106 35 L95 57 L80 50 L80 102 L40 102 L40 50 L25 57 L14 35 Z" fill="${fillHex}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M42 52 L80 70" stroke="${detail}" stroke-width="2" opacity="0.75"/>
+          <path d="M42 62 L80 80" stroke="${detail}" stroke-width="1.4" opacity="0.5"/>
+          <line x1="44" y1="30" x2="44" y2="100" stroke="${detail}" stroke-width="1.2" opacity="0.45"/>
+          <line x1="76" y1="30" x2="76" y2="100" stroke="${detail}" stroke-width="1.2" opacity="0.45"/>
+        </svg>`;
+    }
+  }
+
+  function renderThumbHTML(product, colorName, className = 'cart-item-img') {
+    if (product.image) {
+      return `<img class="${className}" src="${product.image}" alt="${escapeHTML(product.name)}" />`;
+    }
+    const foundColor = product.colors.find((c) => c.name === colorName) || product.colors[0];
+    return `<div class="garment-thumb">${renderGarmentSVG(product.garmentIcon, foundColor.hex)}</div>`;
+  }
+
   /* ---------- State ---------- */
   const state = {
     category: 'Semua',
+    subCategory: 'Semua',
+    priceRange: 'all',
     search: '',
     sort: 'featured',
     inStockOnly: false,
+    page: 1,
+    perPage: 24,
     cart: loadJSON(STORAGE_KEYS.cart, []),
     wishlist: loadJSON(STORAGE_KEYS.wishlist, []),
     promoCode: loadJSON(STORAGE_KEYS.promo, null),
@@ -271,7 +748,7 @@
       localStorage.setItem(STORAGE_KEYS.promo, JSON.stringify(state.promoCode));
       localStorage.setItem(STORAGE_KEYS.showTax, JSON.stringify(state.showTax));
     } catch {
-      // Abaikan jika penyimpanan lokal dibatasi browser
+      // Abaikan jika penyimpanan lokal dibatasi
     }
   }
 
@@ -281,9 +758,14 @@
     currency: 'IDR',
     maximumFractionDigits: 0,
   });
+  const numFmt = new Intl.NumberFormat('id-ID');
 
   function formatIDR(amount) {
     return idrFmt.format(Math.round(amount));
+  }
+
+  function formatNum(n) {
+    return numFmt.format(n);
   }
 
   function getDiscountPct(product) {
@@ -292,7 +774,7 @@
   }
 
   function getProduct(id) {
-    return PRODUCTS.find((p) => p.id === id) || null;
+    return PRODUCT_MAP.get(id) || null;
   }
 
   function escapeHTML(str) {
@@ -374,9 +856,32 @@
     };
   }
 
-  /* ---------- Render Kategori ---------- */
+  /* ---------- KPI & Filter Kategori / Subkategori ---------- */
+  function renderCatalogKPIs() {
+    const el = document.getElementById('catalogKpis');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="catalog-kpi">
+        <strong>${formatNum(PRODUCTS.length)}</strong>
+        <span>Total produk</span>
+      </div>
+      <div class="catalog-kpi">
+        <strong>${formatNum(TOTAL_CLOTHING_COUNT)}</strong>
+        <span>Produk pakaian</span>
+      </div>
+      <div class="catalog-kpi">
+        <strong>${CLOTHING_GROUPS.length}</strong>
+        <span>Subkategori</span>
+      </div>
+    `;
+  }
+
   function renderCategoryPills() {
-    const categories = ['Semua', ...new Set(PRODUCTS.map((p) => p.category))];
+    const counts = { Semua: PRODUCTS.length };
+    PRODUCTS.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    const categories = ['Semua', 'Pakaian', 'Tas & Harian', 'Rumah & Meja', 'Paket Bundling'];
     const container = document.getElementById('categoryPills');
     container.innerHTML = categories
       .map(
@@ -388,21 +893,60 @@
             class="pill-btn ${state.category === cat ? 'active' : ''}"
             data-cat="${escapeHTML(cat)}"
           >
-            ${escapeHTML(cat)}
+            ${escapeHTML(cat)} <small style="opacity:0.72;font-weight:500;">(${formatNum(counts[cat] || 0)})</small>
           </button>
         `
       )
       .join('');
   }
 
-  /* ---------- Render Grid Produk ---------- */
+  function renderSubcatBar() {
+    const bar = document.getElementById('subcatBar');
+    if (!bar) return;
+    const show = state.category === 'Semua' || state.category === 'Pakaian';
+    bar.classList.toggle('is-hidden', !show);
+    if (!show) return;
+
+    const counts = {};
+    PRODUCTS.forEach((p) => {
+      if (p.category === 'Pakaian' && p.subCategory) {
+        counts[p.subCategory] = (counts[p.subCategory] || 0) + 1;
+      }
+    });
+
+    const subcats = ['Semua', ...CLOTHING_GROUPS.map((g) => g.subCategory)];
+    bar.innerHTML = subcats
+      .map((sc) => {
+        const count = sc === 'Semua' ? TOTAL_CLOTHING_COUNT : counts[sc] || 0;
+        return `
+          <button
+            type="button"
+            class="subcat-chip ${state.subCategory === sc ? 'active' : ''}"
+            data-subcat="${escapeHTML(sc)}"
+          >
+            ${sc === 'Semua' ? 'Semua Pakaian' : escapeHTML(sc)} (${formatNum(count)})
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  /* ---------- Filtering, Sorting & Pagination ---------- */
   function getFilteredProducts() {
     const q = state.search.trim().toLowerCase();
     let list = PRODUCTS.filter((p) => {
       if (state.category !== 'Semua' && p.category !== state.category) return false;
+      if ((state.category === 'Semua' || state.category === 'Pakaian') && state.subCategory !== 'Semua') {
+        if (p.subCategory !== state.subCategory) return false;
+      }
       if (state.inStockOnly && p.stock <= 5) return false;
+      if (state.priceRange === 'under-200' && p.price >= 200000) return false;
+      if (state.priceRange === '200-400' && (p.price < 200000 || p.price > 400000)) return false;
+      if (state.priceRange === 'over-400' && p.price <= 400000) return false;
+
       if (q) {
-        const hay = `${p.name} ${p.category} ${p.description} ${p.sku}`.toLowerCase();
+        const colorNames = p.colors.map((c) => c.name).join(' ');
+        const hay = `${p.name} ${p.sku} ${p.category} ${p.subCategory || ''} ${p.materialShort || ''} ${colorNames}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -421,6 +965,9 @@
       case 'discount-desc':
         list = [...list].sort((a, b) => getDiscountPct(b) - getDiscountPct(a));
         break;
+      case 'name-asc':
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name, 'id'));
+        break;
       default:
         break;
     }
@@ -432,44 +979,73 @@
     const grid = document.getElementById('productGrid');
     const countEl = document.getElementById('catalogCount');
     const list = getFilteredProducts();
+    const total = list.length;
+    const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
 
-    countEl.textContent = `Menampilkan ${list.length} dari ${PRODUCTS.length} produk`;
+    const startIdx = (state.page - 1) * state.perPage;
+    const pageItems = list.slice(startIdx, startIdx + state.perPage);
 
-    if (list.length === 0) {
+    if (total === 0) {
+      countEl.textContent = 'Menampilkan 0 produk';
       grid.innerHTML = `
         <div class="empty-state">
           <h3>Produk tidak ditemukan</h3>
-          <p>Coba ubah kata kunci pencarian atau tampilkan semua kategori.</p>
-          <button type="button" class="btn btn-outline btn-sm" id="resetFilterBtn">Reset Filter</button>
+          <p>Coba ubah kata kunci pencarian, subkategori, atau rentang harga.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="resetFilterBtn">Reset Semua Filter</button>
         </div>
       `;
+      document.getElementById('paginationBar').classList.add('is-hidden');
       const resetBtn = document.getElementById('resetFilterBtn');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           state.category = 'Semua';
+          state.subCategory = 'Semua';
+          state.priceRange = 'all';
           state.search = '';
           state.sort = 'featured';
           state.inStockOnly = false;
+          state.page = 1;
           document.getElementById('searchInput').value = '';
           document.getElementById('searchClear').classList.remove('visible');
+          document.getElementById('priceRangeSelect').value = 'all';
           document.getElementById('sortSelect').value = 'featured';
           document.getElementById('inStockOnly').checked = false;
           renderCategoryPills();
+          renderSubcatBar();
           renderProducts();
         });
       }
       return;
     }
 
-    grid.innerHTML = list
+    const endNum = Math.min(startIdx + state.perPage, total);
+    countEl.textContent = `Menampilkan ${formatNum(startIdx + 1)}–${formatNum(endNum)} dari ${formatNum(total)} produk (Halaman ${state.page}/${formatNum(totalPages)})`;
+
+    grid.innerHTML = pageItems
       .map((p) => {
         const pct = getDiscountPct(p);
         const wishlisted = state.wishlist.includes(p.id);
-        const mediaInner = p.isBundle
-          ? `<div class="bundle-collage" data-open-product="${p.id}">
-              ${p.bundleImages.map((src, i) => `<img src="${src}" alt="${escapeHTML(p.name)} bagian ${i + 1}" loading="lazy" />`).join('')}
-            </div>`
-          : `<img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy" data-open-product="${p.id}" />`;
+        let mediaInner = '';
+
+        if (p.isBundle) {
+          mediaInner = `<div class="bundle-collage" data-open-product="${p.id}">
+            ${p.bundleImages.map((src, i) => `<img src="${src}" alt="${escapeHTML(p.name)} bagian ${i + 1}" loading="lazy" />`).join('')}
+          </div>`;
+        } else if (p.image) {
+          mediaInner = `<img src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy" data-open-product="${p.id}" />`;
+        } else {
+          const primary = p.colors[0];
+          const patClass = p.pattern && p.pattern !== 'plain' ? `pat-${p.pattern}` : '';
+          mediaInner = `<div class="garment-visual ${patClass}" data-open-product="${p.id}">
+            ${renderGarmentSVG(p.garmentIcon, primary.hex)}
+            <div class="garment-label">
+              <span>${escapeHTML(p.subCategory || p.category)}</span>
+              <span>${escapeHTML(p.materialShort || '')}</span>
+            </div>
+          </div>`;
+        }
 
         return `
           <article class="product-card">
@@ -496,7 +1072,7 @@
 
             <div class="product-body">
               <div class="product-top-row">
-                <span>${escapeHTML(p.category)}</span>
+                <span>${escapeHTML(p.subCategory ? `${p.subCategory} · ${p.sku}` : p.category)}</span>
                 <span class="rating-inline" aria-label="Rating ${p.rating} dari 5">
                   <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
                   ${p.rating.toFixed(1).replace('.', ',')} (${p.reviews})
@@ -528,6 +1104,60 @@
         `;
       })
       .join('');
+
+    renderPagination(totalPages, startIdx + 1, endNum, total);
+  }
+
+  function renderPagination(totalPages, from, to, total) {
+    const bar = document.getElementById('paginationBar');
+    if (totalPages <= 1) {
+      bar.classList.add('is-hidden');
+      return;
+    }
+    bar.classList.remove('is-hidden');
+
+    const pages = [];
+    const current = state.page;
+    const addPage = (n) => {
+      if (!pages.includes(n) && n >= 1 && n <= totalPages) pages.push(n);
+    };
+
+    addPage(1);
+    for (let i = current - 1; i <= current + 1; i++) addPage(i);
+    addPage(totalPages);
+    pages.sort((a, b) => a - b);
+
+    let btns = `<button type="button" class="page-btn" data-page="${current - 1}" ${current <= 1 ? 'disabled' : ''} aria-label="Halaman sebelumnya">‹</button>`;
+    let prev = 0;
+    for (const p of pages) {
+      if (prev && p - prev > 1) btns += `<span class="page-ellipsis">…</span>`;
+      btns += `<button type="button" class="page-btn ${p === current ? 'active' : ''}" data-page="${p}" ${p === current ? 'aria-current="page"' : ''}>${p}</button>`;
+      prev = p;
+    }
+    btns += `<button type="button" class="page-btn" data-page="${current + 1}" ${current >= totalPages ? 'disabled' : ''} aria-label="Halaman berikutnya">›</button>`;
+
+    bar.innerHTML = `
+      <span class="pagination-info">Item <strong>${formatNum(from)}–${formatNum(to)}</strong> dari <strong>${formatNum(total)}</strong></span>
+      <div class="pagination-controls">${btns}</div>
+      <form class="page-jump" id="pageJumpForm">
+        <label for="pageJumpInput">Ke hal.</label>
+        <input id="pageJumpInput" type="number" min="1" max="${totalPages}" value="${current}" aria-label="Nomor halaman" />
+        <button type="submit" class="page-btn">Buka</button>
+      </form>
+    `;
+
+    const jumpForm = document.getElementById('pageJumpForm');
+    if (jumpForm) {
+      jumpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = parseInt(document.getElementById('pageJumpInput').value, 10);
+        if (!Number.isNaN(val)) {
+          state.page = Math.min(totalPages, Math.max(1, val));
+          renderProducts();
+          document.getElementById('katalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
   }
 
   /* ---------- Cart Operations ---------- */
@@ -643,7 +1273,7 @@
 
         return `
           <div class="cart-item">
-            <img class="cart-item-img" src="${p.image}" alt="${escapeHTML(p.name)}" />
+            ${renderThumbHTML(p, item.color, 'cart-item-img')}
             <div class="cart-item-info">
               <div class="cart-item-head">
                 <div>
@@ -761,7 +1391,7 @@
         if (!p) return '';
         return `
           <div class="cart-item">
-            <img class="cart-item-img" src="${p.image}" alt="${escapeHTML(p.name)}" />
+            ${renderThumbHTML(p, p.colors[0].name, 'cart-item-img')}
             <div class="cart-item-info">
               <div class="cart-item-head">
                 <div>
@@ -799,20 +1429,31 @@
     if (!p) return;
     const pct = getDiscountPct(p);
     const wishlisted = state.wishlist.includes(p.id);
+    const chosenColorObj = p.colors.find((c) => c.name === state.selectedColor) || p.colors[0];
+
+    let mediaHTML = '';
+    if (p.isBundle) {
+      mediaHTML = `<div class="bundle-collage">${p.bundleImages.map((src, i) => `<img src="${src}" alt="${escapeHTML(p.name)} ${i + 1}" />`).join('')}</div>`;
+    } else if (p.image) {
+      mediaHTML = `<img src="${p.image}" alt="${escapeHTML(p.name)}" />`;
+    } else {
+      const patClass = p.pattern && p.pattern !== 'plain' ? `pat-${p.pattern}` : '';
+      mediaHTML = `<div class="garment-visual is-pdp ${patClass}">
+        ${renderGarmentSVG(p.garmentIcon, chosenColorObj.hex)}
+        <div class="garment-label">
+          <span>${escapeHTML(p.subCategory || p.category)}</span>
+          <span>${escapeHTML(chosenColorObj.name)}</span>
+        </div>
+      </div>`;
+    }
 
     document.getElementById('productModalBody').innerHTML = `
       <div class="pdp-grid">
-        <div class="pdp-media">
-          ${
-            p.isBundle
-              ? `<div class="bundle-collage">${p.bundleImages.map((src, i) => `<img src="${src}" alt="${escapeHTML(p.name)} ${i + 1}" />`).join('')}</div>`
-              : `<img src="${p.image}" alt="${escapeHTML(p.name)}" />`
-          }
-        </div>
+        <div class="pdp-media">${mediaHTML}</div>
 
         <div class="pdp-content">
           <div class="pdp-meta">
-            <span>${escapeHTML(p.category)}</span>
+            <span>${escapeHTML(p.subCategory ? `${p.category} · ${p.subCategory}` : p.category)}</span>
             <span>·</span>
             <span>SKU: ${escapeHTML(p.sku)}</span>
             <span>·</span>
@@ -1015,7 +1656,7 @@
                 if (!p) return '';
                 return `
                   <div class="mini-item">
-                    <img src="${p.image}" alt="${escapeHTML(p.name)}" />
+                    ${renderThumbHTML(p, item.color)}
                     <div>
                       <strong>${escapeHTML(p.name)}</strong>
                       <small>${item.qty} × ${escapeHTML(item.color)}</small>
@@ -1049,7 +1690,6 @@
         const next = calculateTotals(state.shippingId);
         document.getElementById('checkoutTotals').innerHTML = renderCheckoutTotalsHTML(next);
         form.querySelector('button[type="submit"]').textContent = `Buat Pesanan · ${formatIDR(next.total)}`;
-        // Perbarui status ketersediaan COD
         const codRadio = form.querySelector('input[name="payment"][value="cod"]');
         if (codRadio) {
           const disableCod = next.total >= COD_MAX_TOTAL;
@@ -1155,7 +1795,6 @@
       };
     });
 
-    // Kurangi stok lokal agar demo akurat secara konsisten
     state.cart.forEach((item) => {
       const p = getProduct(item.productId);
       if (p) p.stock = Math.max(0, p.stock - item.qty);
@@ -1256,7 +1895,6 @@
 
   /* ---------- Event Delegation & Listeners ---------- */
   function bindEvents() {
-    // Scroll shadow pada header
     window.addEventListener(
       'scroll',
       () => {
@@ -1265,7 +1903,6 @@
       { passive: true }
     );
 
-    // Salin kode promo dari bar pengumuman
     document.querySelectorAll('[data-copy-promo]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const code = btn.dataset.copyPromo;
@@ -1278,7 +1915,6 @@
       });
     });
 
-    // Mobile Menu
     const mobileNav = document.getElementById('mobileNav');
     const openMobileBtn = document.getElementById('openMobileMenu');
     const closeMobileNav = () => {
@@ -1297,7 +1933,6 @@
       el.addEventListener('click', closeMobileNav);
     });
 
-    // Tombol header
     document.getElementById('openCartBtn').addEventListener('click', () => openDrawer('cartDrawer'));
     document.getElementById('openWishlistBtn').addEventListener('click', () => openDrawer('wishlistDrawer'));
     document.getElementById('quickSearchBtn').addEventListener('click', () => {
@@ -1306,54 +1941,93 @@
       setTimeout(() => input.focus(), 380);
     });
 
-    // Kategori Pills
     document.getElementById('categoryPills').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cat]');
       if (!btn) return;
       state.category = btn.dataset.cat;
+      state.subCategory = 'Semua';
+      state.page = 1;
       renderCategoryPills();
+      renderSubcatBar();
       renderProducts();
     });
 
-    // Pilih kategori dari koleksi/footer
+    document.getElementById('subcatBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-subcat]');
+      if (!btn) return;
+      state.subCategory = btn.dataset.subcat;
+      state.page = 1;
+      renderSubcatBar();
+      renderProducts();
+    });
+
     document.querySelectorAll('[data-select-category]').forEach((el) => {
       el.addEventListener('click', (e) => {
-        const cat = el.dataset.selectCategory;
-        state.category = cat;
+        state.category = el.dataset.selectCategory;
+        state.subCategory = 'Semua';
+        state.page = 1;
         renderCategoryPills();
+        renderSubcatBar();
         renderProducts();
         document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
         if (el.tagName === 'A') e.preventDefault();
       });
     });
 
-    // Pencarian & Urutkan
+    // Pencarian debounced agar ringan di 1.026 produk
     const searchInput = document.getElementById('searchInput');
     const searchClear = document.getElementById('searchClear');
+    let searchTimer = null;
     searchInput.addEventListener('input', () => {
-      state.search = searchInput.value;
-      searchClear.classList.toggle('visible', state.search.length > 0);
-      renderProducts();
+      searchClear.classList.toggle('visible', searchInput.value.length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = searchInput.value;
+        state.page = 1;
+        renderProducts();
+      }, 120);
     });
     searchClear.addEventListener('click', () => {
       state.search = '';
+      state.page = 1;
       searchInput.value = '';
       searchClear.classList.remove('visible');
       searchInput.focus();
       renderProducts();
     });
 
+    document.getElementById('priceRangeSelect').addEventListener('change', (e) => {
+      state.priceRange = e.target.value;
+      state.page = 1;
+      renderProducts();
+    });
+
     document.getElementById('sortSelect').addEventListener('change', (e) => {
       state.sort = e.target.value;
+      state.page = 1;
       renderProducts();
     });
 
     document.getElementById('inStockOnly').addEventListener('change', (e) => {
       state.inStockOnly = e.target.checked;
+      state.page = 1;
       renderProducts();
     });
 
-    // Promo Form
+    document.getElementById('perPageSelect').addEventListener('change', (e) => {
+      state.perPage = parseInt(e.target.value, 10) || 24;
+      state.page = 1;
+      renderProducts();
+    });
+
+    document.getElementById('paginationBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-page]');
+      if (!btn || btn.disabled) return;
+      state.page = parseInt(btn.dataset.page, 10);
+      renderProducts();
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     document.getElementById('promoForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('promoInput');
@@ -1374,17 +2048,14 @@
       renderCart();
     });
 
-    // Toggle PPN 11%
     document.getElementById('showTaxToggle').addEventListener('change', (e) => {
       state.showTax = e.target.checked;
       saveState();
       renderCart();
     });
 
-    // Checkout button
     document.getElementById('goCheckoutBtn').addEventListener('click', openCheckout);
 
-    // Newsletter
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('newsletterEmail');
@@ -1400,7 +2071,6 @@
       input.value = '';
     });
 
-    // FAQ Accordion
     document.querySelectorAll('.faq-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
         const item = trigger.closest('.faq-item');
@@ -1410,7 +2080,6 @@
       });
     });
 
-    // Delegasi klik global
     document.addEventListener('click', (e) => {
       const openProd = e.target.closest('[data-open-product]');
       if (openProd) {
@@ -1465,7 +2134,6 @@
         return;
       }
 
-      // Interaksi di dalam Modal Detail Produk
       const pdpColor = e.target.closest('[data-pdp-color]');
       if (pdpColor) {
         state.selectedColor = pdpColor.dataset.pdpColor;
@@ -1501,22 +2169,19 @@
       }
     });
 
-    // Tutup overlay dengan tombol Escape
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       document.querySelectorAll('.modal.open').forEach((m) => closeModal(m.id));
       document.querySelectorAll('.drawer.open').forEach((d) => closeDrawer(d.id));
-      if (mobileNav.classList.contains('open')) {
-        mobileNav.classList.remove('open');
-        mobileNav.setAttribute('aria-hidden', 'true');
-        syncBodyScroll();
-      }
+      if (mobileNav.classList.contains('open')) closeMobileNav();
     });
   }
 
   /* ---------- Init ---------- */
   function init() {
+    renderCatalogKPIs();
     renderCategoryPills();
+    renderSubcatBar();
     renderProducts();
     renderCart();
     renderWishlist();

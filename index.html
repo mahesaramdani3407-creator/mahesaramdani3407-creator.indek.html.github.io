@@ -6,7 +6,7 @@
   <title>Bersatu — Toko Online Kurasi Gaya Hidup Modern</title>
   <meta
     name="description"
-    content="Bersatu menghadirkan pakaian linen, tas kulit nabati, dan perlengkapan rumah minimalis dengan kualitas terkurasi, pengiriman nasional, serta perhitungan harga transparan."
+    content="Bersatu menghadirkan 1.020+ koleksi pakaian lokal, tas kulit nabati, dan perlengkapan rumah minimalis dengan pencarian cepat, paginasi rapi, serta perhitungan harga transparan."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -163,12 +163,12 @@
           </div>
           <div class="hero-trust">
             <div class="trust-item">
-              <strong>30 Hari</strong>
-              <span>Garansi tukar ukuran</span>
+              <strong>1.020+ Item</strong>
+              <span>Koleksi pakaian lengkap</span>
             </div>
             <div class="trust-item">
-              <strong>4,9 / 5</strong>
-              <span>Rating rata-rata produk</span>
+              <strong>30 Hari</strong>
+              <span>Garansi tukar ukuran</span>
             </div>
             <div class="trust-item">
               <strong>100% Transparan</strong>
@@ -296,11 +296,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Katalog Kurasi</span>
-            <h2 class="section-title">Pilihan esensial untuk keseharian</h2>
+            <span class="section-kicker">Katalog Lengkap</span>
+            <h2 class="section-title">1.020+ pakaian &amp; esensial pilihan</h2>
             <p class="section-subtitle">
-              Pilih varian, cek stok tersisa, dan simpan produk favorit Anda. Seluruh harga dan diskon dihitung akurat secara otomatis.
+              Jelajahi seluruh koleksi melalui filter subkategori, rentang harga, pencarian SKU/bahan, dan paginasi cepat. Seluruh harga &amp; diskon dihitung akurat secara otomatis.
             </p>
+          </div>
+          <div class="catalog-kpi-row" id="catalogKpis" aria-label="Ringkasan katalog">
+            <!-- Dirender dari app.js -->
           </div>
         </div>
 
@@ -318,11 +321,18 @@
               <input
                 type="search"
                 id="searchInput"
-                placeholder="Cari linen, tote, mug..."
+                placeholder="Cari pakaian, batik, SKU..."
                 aria-label="Cari produk"
               />
               <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian">×</button>
             </div>
+
+            <select id="priceRangeSelect" class="sort-select" aria-label="Filter rentang harga">
+              <option value="all">Harga: Semua</option>
+              <option value="under-200">&lt; Rp 200.000</option>
+              <option value="200-400">Rp 200rb – 400rb</option>
+              <option value="over-400">&gt; Rp 400.000</option>
+            </select>
 
             <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
               <option value="featured">Urutkan: Unggulan</option>
@@ -330,21 +340,37 @@
               <option value="price-desc">Harga: Tertinggi</option>
               <option value="rating-desc">Rating Tertinggi</option>
               <option value="discount-desc">Diskon Terbesar</option>
+              <option value="name-asc">Nama: A – Z</option>
             </select>
           </div>
         </div>
 
+        <div class="subcat-bar" id="subcatBar" aria-label="Filter subkategori pakaian">
+          <!-- Dirender dari app.js -->
+        </div>
+
         <div class="catalog-meta">
-          <span id="catalogCount">Menampilkan 6 produk</span>
-          <label class="toggle-stock">
-            <input type="checkbox" id="inStockOnly" />
-            Hanya stok aman (&gt; 5 unit)
-          </label>
+          <span id="catalogCount">Memuat katalog...</span>
+          <div class="catalog-meta-right">
+            <label class="toggle-stock">
+              <input type="checkbox" id="inStockOnly" />
+              Stok aman (&gt; 5 unit)
+            </label>
+            <select id="perPageSelect" class="per-page-select" aria-label="Jumlah produk per halaman">
+              <option value="12">12 / hal</option>
+              <option value="24" selected>24 / hal</option>
+              <option value="48">48 / hal</option>
+            </select>
+          </div>
         </div>
 
         <div class="product-grid" id="productGrid">
           <!-- Kartu produk dirender dari app.js -->
         </div>
+
+        <nav class="pagination-bar" id="paginationBar" aria-label="Navigasi halaman katalog">
+          <!-- Dirender dari app.js -->
+        </nav>
       </div>
     </section>
 
