@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bersatu — Toko Online Kurasi Gaya Hidup Modern</title>
+  <meta
+    name="description"
+    content="Bersatu menghadirkan pakaian linen, tas kulit nabati, dan perlengkapan rumah minimalis dengan kualitas terkurasi, pengiriman nasional, serta perhitungan harga transparan."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pengumuman Atas -->
+  <div class="announcement-bar" role="region" aria-label="Informasi promo">
+    <div class="container announcement-inner">
+      <span>Gratis ongkir reguler untuk belanja minimal <strong>Rp 500.000</strong></span>
+      <span aria-hidden="true">•</span>
+      <span>
+        Diskon 10% dengan kode
+        <button type="button" class="promo-copy-btn" data-copy-promo="BERSATU10" title="Salin kode promo">
+          BERSATU10
+        </button>
+      </span>
+    </div>
+  </div>
+
+  <!-- Header Sticky -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="openMobileMenu"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </button>
+
+        <a href="#beranda" class="brand" aria-label="Bersatu Beranda">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="13" cy="16" r="9" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="19" cy="16" r="9" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+          </svg>
+          <span>Bersatu</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#katalog">Katalog</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="quickSearchBtn"
+          aria-label="Cari produk"
+          title="Cari produk"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="openWishlistBtn"
+          aria-label="Buka daftar simpan"
+          title="Wishlist"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+            <path d="M12 20.5s-7.5-4.6-9.4-8.8C1.1 8.4 3.1 4.5 7 4.5c2 0 3.7 1.1 5 2.7 1.3-1.6 3-2.7 5-2.7 3.9 0 5.9 3.9 4.4 7.2-1.9 4.2-9.4 8.8-9.4 8.8z"></path>
+          </svg>
+          <span class="badge-count badge-float is-empty" id="wishlistBadge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn cart-trigger"
+          id="openCartBtn"
+          aria-label="Buka keranjang belanja"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7a3 3 0 1 1 6 0"></path>
+          </svg>
+          <span class="cart-label">Keranjang</span>
+          <span class="badge-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer Menu Mobile -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav-backdrop" data-close-mobile></div>
+    <div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+      <div class="mobile-nav-head">
+        <a href="#beranda" class="brand" data-close-mobile>
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="13" cy="16" r="9" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="19" cy="16" r="9" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+          </svg>
+          <span>Bersatu</span>
+        </a>
+        <button type="button" class="close-btn" data-close-mobile aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#katalog" data-close-mobile>Katalog Produk</a>
+        <a href="#koleksi" data-close-mobile>Koleksi Pilihan</a>
+        <a href="#tentang" data-close-mobile>Tentang Bersatu</a>
+        <a href="#ulasan" data-close-mobile>Ulasan Pelanggan</a>
+        <a href="#faq" data-close-mobile>Pertanyaan Umum</a>
+      </nav>
+      <div class="mobile-nav-foot">
+        <p><strong>Layanan Pelanggan</strong></p>
+        <p>Senin–Sabtu, 09.00–18.00 WIB</p>
+        <p>halo@bersatustore.id (demo)</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="beranda">
+    <!-- Hero Editorial -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Koleksi Baru · Kurasi Studio Lokal</span>
+          <h1 class="hero-title">
+            Barang harian yang <em>tenang</em>, tahan lama, dan fungsional.
+          </h1>
+          <p class="hero-desc">
+            Bersatu mengkurasi pakaian linen alami, tas kulit nabati, serta perlengkapan meja keramik
+            buatan pengrajin lokal — dengan harga jujur, stok real-time, dan pengiriman aman ke seluruh Indonesia.
+          </p>
+          <div class="hero-ctas">
+            <a href="#katalog" class="btn btn-primary">Belanja Sekarang</a>
+            <a href="#koleksi" class="btn btn-outline">Jelajahi Koleksi</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <strong>30 Hari</strong>
+              <span>Garansi tukar ukuran</span>
+            </div>
+            <div class="trust-item">
+              <strong>4,9 / 5</strong>
+              <span>Rating rata-rata produk</span>
+            </div>
+            <div class="trust-item">
+              <strong>100% Transparan</strong>
+              <span>Rincian ongkir &amp; PPN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-bento">
+            <button
+              type="button"
+              class="hero-bento-tile tall"
+              data-open-product="tote-kulit-nabati"
+              aria-label="Lihat Tote Bag Kulit Nabati"
+            >
+              <img src="cognac_leather_tote_bag_1798429643519.jpg" alt="Tote Bag Kulit Nabati warna cognac" />
+              <span class="hero-bento-caption">Tote Kulit · Rp 749.000</span>
+            </button>
+
+            <button
+              type="button"
+              class="hero-bento-tile"
+              data-open-product="kemeja-linen-sage"
+              aria-label="Lihat Kemeja Linen Sage"
+            >
+              <img src="olive_sage_linen_shirt_studio_1798429651058.jpg" alt="Kemeja Linen Sage" />
+              <span class="hero-bento-caption">Linen Sage</span>
+            </button>
+
+            <button
+              type="button"
+              class="hero-bento-tile"
+              data-open-product="lampu-meja-keramik"
+              aria-label="Lihat Lampu Meja Keramik"
+            >
+              <img src="minimalist_ceramic_table_lamp_1798429647092.jpg" alt="Lampu Meja Keramik Kubah" />
+              <span class="hero-bento-caption">Lampu Kubah</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="hero-float-card"
+            data-open-product="mug-keramik-set"
+            aria-label="Lihat detail Set Mug Keramik Stoneware"
+          >
+            <img
+              class="hero-float-thumb"
+              src="minimalist_ceramic_mugs_ecommerce_1798429643808.jpg"
+              alt="Set Mug Keramik Stoneware"
+            />
+            <div class="hero-float-meta">
+              <span>Terlaris Minggu Ini</span>
+              <strong>Set Mug Keramik Stoneware</strong>
+              <small>Rp 185.000 · Hemat 16%</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strip Keunggulan -->
+    <section class="value-strip" aria-label="Keunggulan berbelanja di Bersatu">
+      <div class="container value-grid">
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="13" height="10" rx="1"></rect>
+              <path d="M15 10h4l3 3v4h-7v-7z"></path>
+              <circle cx="7" cy="18.5" r="1.5"></circle>
+              <circle cx="18" cy="18.5" r="1.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3>Gratis Ongkir ≥ Rp 500rb</h3>
+            <p>Otomatis berlaku untuk kurir reguler ke seluruh kota besar Indonesia.</p>
+          </div>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 3.5v5.5c0 4.5-3.4 8.2-8 9.5-4.6-1.3-8-5-8-9.5V6.5L12 3z"></path>
+              <polyline points="8.5 12.2 11 14.7 15.8 9.8"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3>Pembayaran Terlindungi</h3>
+            <p>Mendukung QRIS, Virtual Account, E-Wallet, Kartu, dan COD.</p>
+          </div>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 12 6 9 9 12"></polyline>
+              <path d="M6 9v6a6 6 0 0 0 6 6h5"></path>
+              <polyline points="21 12 18 15 15 12"></polyline>
+              <path d="M18 15V9a6 6 0 0 0-6-6H7"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Retur Mudah 30 Hari</h3>
+            <p>Tukar ukuran atau pengembalian dana untuk produk belum terpakai.</p>
+          </div>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L15 8.5L22 9.5L17 14.2L18.2 21L12 17.6L5.8 21L7 14.2L2 9.5L9 8.5L12 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Kualitas Terkurasi</h3>
+            <p>Setiap item melewati uji bahan, jahitan, dan pengemasan tahan banting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Katalog Kurasi</span>
+            <h2 class="section-title">Pilihan esensial untuk keseharian</h2>
+            <p class="section-subtitle">
+              Pilih varian, cek stok tersisa, dan simpan produk favorit Anda. Seluruh harga dan diskon dihitung akurat secara otomatis.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter kategori produk">
+            <!-- Dirender dari app.js -->
+          </div>
+
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Cari linen, tote, mug..."
+                aria-label="Cari produk"
+              />
+              <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian">×</button>
+            </div>
+
+            <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
+              <option value="featured">Urutkan: Unggulan</option>
+              <option value="price-asc">Harga: Terendah</option>
+              <option value="price-desc">Harga: Tertinggi</option>
+              <option value="rating-desc">Rating Tertinggi</option>
+              <option value="discount-desc">Diskon Terbesar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalogCount">Menampilkan 6 produk</span>
+          <label class="toggle-stock">
+            <input type="checkbox" id="inStockOnly" />
+            Hanya stok aman (&gt; 5 unit)
+          </label>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Kartu produk dirender dari app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Koleksi Pilihan -->
+    <section class="section section-alt" id="koleksi">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Koleksi</span>
+            <h2 class="section-title">Jelajahi berdasarkan ruang &amp; fungsi</h2>
+          </div>
+        </div>
+
+        <div class="collection-grid">
+          <button type="button" class="collection-card" data-select-category="Pakaian">
+            <img src="olive_sage_linen_shirt_studio_1798429651058.jpg" alt="Koleksi Pakaian Linen" />
+            <div class="collection-card-content">
+              <span>Kategori</span>
+              <h3>Pakaian Alami</h3>
+              <small>Lihat koleksi</small>
+            </div>
+          </button>
+
+          <button type="button" class="collection-card" data-select-category="Tas & Harian">
+            <img src="cognac_leather_tote_bag_1798429643519.jpg" alt="Koleksi Tas & Harian" />
+            <div class="collection-card-content">
+              <span>Kategori</span>
+              <h3>Tas &amp; Harian</h3>
+              <small>Lihat koleksi</small>
+            </div>
+          </button>
+
+          <button type="button" class="collection-card" data-select-category="Rumah & Meja">
+            <img src="minimalist_ceramic_mugs_ecommerce_1798429643808.jpg" alt="Koleksi Rumah & Meja" />
+            <div class="collection-card-content">
+              <span>Kategori</span>
+              <h3>Rumah &amp; Meja</h3>
+              <small>Lihat koleksi</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Brand -->
+    <section class="section" id="tentang">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img
+            src="partnership_meeting_1798429453725.jpg"
+            alt="Tim kurasi Bersatu berdiskusi memilih material produk di studio Jakarta"
+          />
+        </div>
+
+        <div>
+          <span class="section-kicker">Tentang Bersatu</span>
+          <h2 class="section-title">Lebih sedikit barang, dipilih dengan lebih baik.</h2>
+          <p class="section-subtitle" style="margin-top:14px;">
+            Bersatu bekerja langsung bersama bengkel kulit nabati, perajin keramik stoneware, dan penjahit
+            linen berskala kecil di Indonesia. Kami memotong jalur distribusi panjang agar Anda mendapatkan
+            kualitas setara butik internasional dengan harga yang transparan dan masuk akal.
+          </p>
+          <p class="section-subtitle" style="margin-top:12px;">
+            Setiap paket dikirim tanpa plastik sekali pakai berlebih, lengkap dengan kartu perawatan material
+            dan nomor seri produksi untuk kemudahan klaim garansi.
+          </p>
+
+          <div class="story-stats">
+            <div class="story-stat">
+              <strong>14+</strong>
+              <span>Bengkel &amp; perajin mitra lokal</span>
+            </div>
+            <div class="story-stat">
+              <strong>98,2%</strong>
+              <span>Pesanan tiba tepat waktu*</span>
+            </div>
+            <div class="story-stat">
+              <strong>0%</strong>
+              <span>Biaya tersembunyi di checkout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan Pelanggan -->
+    <section class="section section-alt" id="ulasan">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Testimoni Pembeli</span>
+            <h2 class="section-title">Dipercaya untuk rutinitas harian</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars" aria-label="Rating 5 dari 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+            </div>
+            <p class="review-quote">
+              “Tekstur linen kemejanya jatuh rapi dan adem dipakai seharian di Jakarta. Jahitan kancing dan kerahnya rapi sekali untuk rentang harga ini.”
+            </p>
+            <div class="review-author">
+              <strong>Nadia Pratama</strong>
+              <span>Pembeli terverifikasi · Kemeja Linen Sage</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="Rating 5 dari 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+            </div>
+            <p class="review-quote">
+              “Tote kulitnya kokoh berdiri sendiri, muat laptop 14 inci dan botol minum. Patina warnanya makin hangat setelah dipakai dua bulan.”
+            </p>
+            <div class="review-author">
+              <strong>Raka Wijaya</strong>
+              <span>Pembeli terverifikasi · Tote Bag Kulit Nabati</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="Rating 5 dari 5">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9L12 2z"/></svg>
+            </div>
+            <p class="review-quote">
+              “Beli Paket Kurasi untuk hadiah rumah baru teman. Pengemasannya sangat aman, perhitungan diskon bundling dan ongkirnya jelas di struk.”
+            </p>
+            <div class="review-author">
+              <strong>Sinta Larasati</strong>
+              <span>Pembeli terverifikasi · Paket Kurasi Meja &amp; Harian</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div>
+          <span class="section-kicker">Pertanyaan Umum</span>
+          <h2 class="section-title">Informasi penting sebelum memesan</h2>
+          <p class="section-subtitle">
+            Punya pertanyaan tentang pengiriman, kode promo, atau penukaran barang? Berikut jawaban yang paling sering dicari.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Bagaimana syarat mendapatkan gratis ongkir?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>
+                  Gratis ongkir otomatis berlaku untuk pengiriman Reguler ketika subtotal setelah diskon minimal
+                  <strong>Rp 500.000</strong>. Anda juga bisa menggunakan kode promo <code>ONGKIRFREE</code> untuk
+                  membebaskan biaya kirim reguler tanpa minimum belanja.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Kode promo apa saja yang tersedia saat ini?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>
+                  Tersedia tiga kode aktif untuk simulasi belanja: <code>BERSATU10</code> (diskon 10%, maks. Rp 150.000),
+                  <code>HEMAT50</code> (potongan Rp 50.000 untuk belanja min. Rp 350.000), dan <code>ONGKIRFREE</code>
+                  (gratis ongkir reguler).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Apakah harga sudah termasuk PPN 11%?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>
+                  Secara default seluruh harga sudah <strong>termasuk PPN</strong> sehingga tidak ada kejutan biaya.
+                  Bagi pembeli korporat yang membutuhkan faktur pajak terpisah, Anda dapat mengaktifkan opsi
+                  <em>Tampilkan rincian PPN 11%</em> di dalam keranjang belanja.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Bagaimana kebijakan retur dan tukar ukuran?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p>
+                  Produk pakaian dan aksesori dapat ditukar ukuran atau dikembalikan dalam 30 hari sejak diterima,
+                  selama belum dicuci, label masih terpasang, dan kemasan lengkap. Untuk barang pecah belah (keramik),
+                  lampirkan video unboxing dalam 2×24 jam untuk penggantian penuh.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2>Dapatkan akses lebih awal ke rilisan terbatas.</h2>
+            <p>
+              Kami mengirim maksimal dua email per bulan — info stok ulang, koleksi baru, dan undangan pameran studio.
+            </p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label class="sr-only" for="newsletterEmail">Alamat email</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="nama@email.com"
+              required
+            />
+            <button type="submit" class="btn">Berlangganan</button>
+            <div class="newsletter-msg" id="newsletterMsg" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#beranda" class="brand footer-brand">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="13" cy="16" r="9" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="19" cy="16" r="9" stroke="currentColor" stroke-width="2.2" opacity="0.55" />
+            </svg>
+            <span>Bersatu</span>
+          </a>
+          <p class="footer-desc">
+            Toko online kurasi gaya hidup modern asal Indonesia. Didesain untuk kenyamanan belanja,
+            kejelasan harga, dan ketahanan jangka panjang.
+          </p>
+          <div class="payment-chips" aria-label="Metode pembayaran">
+            <span class="payment-chip">QRIS</span>
+            <span class="payment-chip">BCA VA</span>
+            <span class="payment-chip">Mandiri VA</span>
+            <span class="payment-chip">BNI VA</span>
+            <span class="payment-chip">GoPay</span>
+            <span class="payment-chip">Visa / Master</span>
+            <span class="payment-chip">COD</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Belanja</h4>
+          <ul>
+            <li><a href="#katalog">Semua Produk</a></li>
+            <li><a href="#koleksi" data-select-category="Pakaian">Pakaian Alami</a></li>
+            <li><a href="#koleksi" data-select-category="Tas & Harian">Tas &amp; Harian</a></li>
+            <li><a href="#koleksi" data-select-category="Rumah & Meja">Rumah &amp; Meja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <ul>
+            <li><a href="#faq">Pengiriman &amp; Ongkir</a></li>
+            <li><a href="#faq">Garansi &amp; Retur</a></li>
+            <li><a href="#faq">Kode Promo</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontak Studio</h4>
+          <ul>
+            <li>Jl. Kemang Raya No. 48, Jakarta Selatan</li>
+            <li>Senin–Sabtu · 09.00–18.00 WIB</li>
+            <li>halo@bersatustore.id</li>
+            <li>+62 812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Bersatu Store. Hak cipta dilindungi.</span>
+        <span>*Website demonstrasi interaktif — transaksi, stok, dan data testimoni bersifat simulasi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer Keranjang Belanja -->
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer="cartDrawer"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
+      <div class="drawer-header">
+        <h2>Keranjang <small id="cartHeaderCount" style="color:var(--ink-muted);font-family:var(--font-sans);font-size:14px;font-weight:500;">(0)</small></h2>
+        <button type="button" class="close-btn" data-close-drawer="cartDrawer" aria-label="Tutup keranjang">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="shipping-progress" id="shippingProgress">
+        <span id="shippingProgressText">Tambahkan <strong>Rp 500.000</strong> lagi untuk gratis ongkir reguler.</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="shippingProgressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="cartItems">
+        <!-- Item keranjang dirender dari app.js -->
+      </div>
+
+      <div class="drawer-footer" id="cartFooter">
+        <form class="promo-form" id="promoForm">
+          <input
+            type="text"
+            id="promoInput"
+            placeholder="Kode promo (mis. BERSATU10)"
+            aria-label="Masukkan kode promo"
+          />
+          <button type="submit" class="btn btn-outline btn-sm">Terapkan</button>
+        </form>
+        <div class="promo-feedback" id="promoFeedback" aria-live="polite"></div>
+
+        <div class="tax-toggle">
+          <label>
+            <input type="checkbox" id="showTaxToggle" />
+            Rinci komponen PPN 11% (eksklusif)
+          </label>
+        </div>
+
+        <div class="summary-rows" id="cartSummaryRows"></div>
+
+        <button type="button" class="btn btn-primary btn-full" id="goCheckoutBtn">
+          Lanjut ke Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Drawer Wishlist -->
+  <div class="drawer" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer="wishlistDrawer"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Daftar simpan wishlist">
+      <div class="drawer-header">
+        <h2>Wishlist <small id="wishlistHeaderCount" style="color:var(--ink-muted);font-family:var(--font-sans);font-size:14px;font-weight:500;">(0)</small></h2>
+        <button type="button" class="close-btn" data-close-drawer="wishlistDrawer" aria-label="Tutup wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="wishlistItems"></div>
+    </aside>
+  </div>
+
+  <!-- Modal Detail Produk (Quick View / PDP) -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="productModal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Detail produk">
+      <button type="button" class="close-btn modal-close-floating" data-close-modal="productModal" aria-label="Tutup detail produk">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-scroll" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Checkout & Konfirmasi -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+    <div class="modal-dialog checkout-dialog" role="dialog" aria-modal="true" aria-label="Checkout pesanan">
+      <div class="checkout-head">
+        <h2 id="checkoutTitle">Checkout Aman</h2>
+        <button type="button" class="close-btn" data-close-modal="checkoutModal" aria-label="Tutup checkout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-scroll" id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Container Toast -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
